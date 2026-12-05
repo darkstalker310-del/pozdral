@@ -1,0 +1,143 @@
+
+
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сайт для тебя</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Аудио и скрипт — в body, в конце -->
+  <audio id="bg-music" loop>
+    <source src="wolf.mp3" type="audio/mpeg">
+  </audio>
+
+  <img src="teh2.png" class="picture" alt="тех">
+  <div class="content">
+    <!-- Левая колонка: кнопки -->
+    <div class="buttons">
+      <a href="page1.html" class="btn", data-img="0">Мои поздравления для тебя:)</a>
+      <a href="page2.html" class="btn" data-img="1">Что произошло за этот год?</a>
+      <a href="page3.html" class="btn" data-img="2">Подарки😈</a>
+    </div>
+
+    <!-- Правая колонка: картинки стопкой -->
+    <div class="image-box">
+      <img src="easyfac.png" class="preview active" alt="1">
+      <img src="medfac.png" class="preview" alt="2">
+      <img src="hardfac.png" class="preview" alt="3">
+    </div>
+  </div>
+
+  <script>
+    // Музыка после первого клика
+    const music = document.getElementById('bg-music');
+
+music.volume = 0.3;   // ← громкость 30% (подбери своё значение)
+
+music.play().catch(() => {
+  document.body.addEventListener('click', () => {
+    music.play();
+  }, { once: true });
+});
+
+    // Смена картинки при наведении на кнопку
+    const buttons = document.querySelectorAll('.btn');
+    const previews = document.querySelectorAll('.preview');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('mouseenter', () => {
+        const index = btn.dataset.img;
+        previews.forEach(img => img.classList.remove('active'));
+        previews[index].classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url('bla.jpg') center/cover no-repeat fixed;
+  color: #fff;
+}
+
+/* Картинка teh2.png — сдвиг */
+.picture {
+  transform: translate(0px, 0px);
+  max-width: 100%;
+}
+
+/* Контейнер в две колонки */
+.content {
+  display: flex;
+  justify-content: space-between;  /* кнопки слева, картинка справа */
+  align-items: center;
+  gap: 40px;
+  width: 100%;          /* на всю ширину */
+  max-width: none;      /* убираем ограничение */
+  margin: 30px 0;       /* без авто-центрирования */
+  padding: 0 0 0 40px;     /* отступы от краёв экрана */
+  box-sizing: border-box;
+}
+
+/* Левая колонка — кнопки в столбик */
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;              /* расстояние между кнопками */
+  flex: 0 0 300px;        /* ширина колонки под размер кнопок */
+}
+
+.btn {
+  padding: 20px 40px;     /* крупные кнопки */
+  font-size: 20px;        /* крупный текст */
+  min-width: 250px;       /* минимальная ширина */
+  background: #333;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 12px;    /* скругление тоже можно увеличить */
+  text-align: center;
+  transition: background 0.3s, transform 0.2s;
+  box-sizing: border-box;
+}
+
+.btn:hover {
+  background: #555;
+  transform: scale(1.50); 
+  background-position: -200px 0;/* лёгкое увеличение при наведении — бонус */
+}
+  
+/* Правая колонка — картинки стопкой */
+.image-box {
+  position: relative;
+  flex: 0 0 600px;      /* фиксированная ширина картинки */
+  max-width: 600px;
+  height: 400px;
+  overflow: hidden;
+  border-radius: 12px;
+  margin-left: auto;    /* прижимает к правому краю */
+}
+
+.preview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.preview.active {
+  opacity: 1;
+}
