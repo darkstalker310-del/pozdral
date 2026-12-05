@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сайт для тебя</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Аудио и скрипт — в body, в конце -->
+  <audio id="bg-music" loop>
+    <source src="wolf.mp3" type="audio/mpeg">
+  </audio>
+
+  <img src="teh2.png" class="picture" alt="тех">
+  <div class="content">
+    <!-- Левая колонка: кнопки -->
+    <div class="buttons">
+      <a href="page1.html" class="btn", data-img="0">Мои поздравления для тебя:)</a>
+      <a href="page2.html" class="btn" data-img="1">Что произошло за этот год?</a>
+      <a href="page3.html" class="btn" data-img="2">Подарки😈</a>
+    </div>
+
+    <!-- Правая колонка: картинки стопкой -->
+    <div class="image-box">
+      <img src="easyfac.png" class="preview active" alt="1">
+      <img src="medfac.png" class="preview" alt="2">
+      <img src="hardfac.png" class="preview" alt="3">
+    </div>
+  </div>
+
+  <script>
+    // Музыка после первого клика
+    const music = document.getElementById('bg-music');
+
+music.volume = 0.3;   // ← громкость 30% (подбери своё значение)
+
+music.play().catch(() => {
+  document.body.addEventListener('click', () => {
+    music.play();
+  }, { once: true });
+});
+
+    // Смена картинки при наведении на кнопку
+    const buttons = document.querySelectorAll('.btn');
+    const previews = document.querySelectorAll('.preview');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('mouseenter', () => {
+        const index = btn.dataset.img;
+        previews.forEach(img => img.classList.remove('active'));
+        previews[index].classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>

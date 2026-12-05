@@ -1,0 +1,81 @@
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url('bla.jpg') center/cover no-repeat fixed;
+  color: #fff;
+}
+
+/* Картинка teh2.png — сдвиг */
+.picture {
+  transform: translate(0px, 0px);
+  max-width: 100%;
+}
+
+/* Контейнер в две колонки */
+.content {
+  display: flex;
+  justify-content: space-between;  /* кнопки слева, картинка справа */
+  align-items: center;
+  gap: 40px;
+  width: 100%;          /* на всю ширину */
+  max-width: none;      /* убираем ограничение */
+  margin: 30px 0;       /* без авто-центрирования */
+  padding: 0 0 0 40px;     /* отступы от краёв экрана */
+  box-sizing: border-box;
+}
+
+/* Левая колонка — кнопки в столбик */
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;              /* расстояние между кнопками */
+  flex: 0 0 300px;        /* ширина колонки под размер кнопок */
+}
+
+.btn {
+  padding: 20px 40px;     /* крупные кнопки */
+  font-size: 20px;        /* крупный текст */
+  min-width: 250px;       /* минимальная ширина */
+  background: #333;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 12px;    /* скругление тоже можно увеличить */
+  text-align: center;
+  transition: background 0.3s, transform 0.2s;
+  box-sizing: border-box;
+}
+
+.btn:hover {
+  background: #555;
+  transform: scale(1.50); 
+  background-position: -200px 0;/* лёгкое увеличение при наведении — бонус */
+}
+  
+/* Правая колонка — картинки стопкой */
+.image-box {
+  position: relative;
+  flex: 0 0 600px;      /* фиксированная ширина картинки */
+  max-width: 600px;
+  height: 400px;
+  overflow: hidden;
+  border-radius: 12px;
+  margin-left: auto;    /* прижимает к правому краю */
+}
+
+.preview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.preview.active {
+  opacity: 1;
+}
